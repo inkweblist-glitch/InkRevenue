@@ -26,7 +26,7 @@ export default function MeetOurTeam() {
             <div className="mx-auto mb-4 w-[400px] h-[350px] relative rounded-xl overflow-hidden">
               <Image
                 src={leader.image}
-                alt={leader.name}
+                alt={leader.name || leader.position || "InkRevenue leadership team member"}
                 fill
                 className="object-cover"
               />
@@ -72,7 +72,7 @@ export default function MeetOurTeam() {
             <div className="mx-auto mb-4 w-[300px] h-[350px] relative rounded-xl overflow-hidden bg-white">
               <Image
                 src={member.image}
-                alt={member.name}
+                alt={member.name || member.position || "InkRevenue team member"}
                 fill
                 className="object-contain"
               />

@@ -17,18 +17,12 @@ export const leadership = [
 
 export const team = [
 
-  {
-    image: "/img/team/anant.jpg",
-    position: "Client Relationship Manager Lead",
-  },
+
   {
     image: "/img/team/Depaanshi.jpg",
     position: "Sr. Business Research and Client Relations Manager",
   },
-  {
-    image: "/img/team/image4.jpg",
-    position: "Client Relationship Manager",
-  },
+
   {
     image: "/img/team/image2.jpg",
     position: "Client Relationship Manager",
@@ -43,10 +37,6 @@ export const team = [
   },
   {
     image: "/img/team/arihant_Crm.jpeg", 
-    position: "Client Relationship Manager",
-  },
-  {
-    image: "/img/team/Khushi-Negi_Crm.jpeg", 
     position: "Client Relationship Manager",
   },
 ];
