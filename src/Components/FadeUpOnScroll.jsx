@@ -7,7 +7,11 @@ const FadeUpOnScroll = ({ children, className = "", threshold = 0.3 }) => {
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      ([entry]) => setVisible(entry.isIntersecting),
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setVisible(true);
+        observer.unobserve(entry.target);
+      },
       { threshold }
     );
     if (ref.current) observer.observe(ref.current);

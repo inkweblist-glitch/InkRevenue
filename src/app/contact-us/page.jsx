@@ -16,6 +16,7 @@ const page = () => {
     name: "",
     email: "",
     subject: "",
+    countryCode: "",
     contact: "",
     service: "",
     message: "",
@@ -35,7 +36,11 @@ const page = () => {
 
     try {
       const form = new FormData();
-      Object.entries(formData).forEach(([key, value]) => {
+      const { countryCode, contact, ...submissionData } = formData;
+      Object.entries({
+        ...submissionData,
+        contact: `${countryCode}${contact}`,
+      }).forEach(([key, value]) => {
         form.append(key, value);
       });
 
@@ -51,6 +56,7 @@ const page = () => {
         name: "",
         email: "",
         subject: "",
+        countryCode: "",
         contact: "",
         service: "",
         message: "",
@@ -114,12 +120,24 @@ const page = () => {
                 <FaPhoneAlt className="text-blue-400" />{" "}
                 <span className="font-bold">
                   Phone:{" "}
-                  <a
-                    href={`tel:${phone.number.replace(/\s+/g, "")}`}
-                    className="hover:text-blue-400 transition"
-                  >
-                    <span className="font-normal"> {phone.number}</span>
-                  </a>
+                  <span className="font-normal">
+                    {phone.number.split(",").map((number, numberIndex) => {
+                      const formattedNumber = number.trim();
+                      const telNumber = formattedNumber.replace(/[^\d+]/g, "");
+
+                      return (
+                        <React.Fragment key={numberIndex}>
+                          {numberIndex > 0 && ", "}
+                          <a
+                            href={`tel:${telNumber}`}
+                            className="hover:text-blue-400 transition"
+                          >
+                            {formattedNumber}
+                          </a>
+                        </React.Fragment>
+                      );
+                    })}
+                  </span>
                 </span>
               </p>
             ))}
@@ -181,7 +199,7 @@ const page = () => {
               { type: "text", name: "name", label: "Your Name" },
               { type: "email", name: "email", label: "Your Email" },
               { type: "text", name: "subject", label: "Subject" },
-              { type: "text", name: "contact", label: "Contact No." },
+              { type: "tel", name: "contact", label: "Contact No." },
               {
                 type: "select",
                 name: "service",
@@ -194,7 +212,12 @@ const page = () => {
                 ],
               },
             ].map(({ type, name, label, options }) => (
-              <div key={name} className="relative">
+              <div
+                key={name}
+                className={
+                  name === "contact" ? "relative flex gap-2" : "relative"
+                }
+              >
                 {type === "select" ? (
                   <>
                     <select
@@ -209,14 +232,24 @@ const page = () => {
                         color: "var(--text-color)",
                       }}
                     >
-                      <option value="" disabled>
+                      <option
+                        value=""
+                        disabled
+                        style={{
+                          backgroundColor: "var(--bg-main6)",
+                          color: "var(--text-color)",
+                        }}
+                      >
                         -- Please Select --
                       </option>
                       {options.map((opt, idx) => (
                         <option
                           key={idx}
                           value={opt}
-                          className="text-black bg-white"
+                          style={{
+                            backgroundColor: "var(--bg-main6)",
+                            color: "var(--text-color)",
+                          }}
                         >
                           {opt}
                         </option>
@@ -227,6 +260,56 @@ const page = () => {
                       htmlFor={name}
                       className="absolute left-3 text-sm text-gray-400 transition-all duration-200 
                         peer-placeholder-shown:top-4 peer-placeholder-shown:text-base 
+                        peer-focus:top-2 peer-focus:text-sm"
+                    >
+                      {label}
+                    </label>
+                  </>
+                ) : name === "contact" ? (
+                  <>
+                    <input
+                      type="tel"
+                      id="countryCode"
+                      name="countryCode"
+                      required
+                      inputMode="tel"
+                      autoComplete="tel-country-code"
+                      maxLength={4}
+                      pattern="[+][1-9][0-9]{0,2}"
+                      title="Enter + followed by your country calling code, such as +1, +44, or +91."
+                      value={formData.countryCode}
+                      onChange={handleChange}
+                      placeholder="+Code"
+                      aria-label="Country calling code"
+                      className="w-28 p-3 rounded border border-gray-700 focus:outline-none focus:border-blue-400"
+                      style={{
+                        backgroundColor: "var(--bg-main6)",
+                        color: "var(--text-color)",
+                      }}
+                    />
+                    <input
+                      type="tel"
+                      id={name}
+                      name={name}
+                      required
+                      inputMode="numeric"
+                      autoComplete="tel-national"
+                      maxLength={12}
+                      pattern="[0-9]{4,12}"
+                      title="Enter your phone number using 4 to 12 digits, without the country code."
+                      value={formData[name]}
+                      onChange={handleChange}
+                      className="peer min-w-0 flex-1 p-3 pt-5 rounded border border-gray-700 focus:outline-none focus:border-blue-400 placeholder-transparent"
+                      placeholder=" "
+                      style={{
+                        backgroundColor: "var(--bg-main6)",
+                        color: "var(--text-color)",
+                      }}
+                    />
+                    <label
+                      htmlFor={name}
+                      className="absolute left-32 text-sm text-gray-400 transition-all duration-200
+                        peer-placeholder-shown:top-4 peer-placeholder-shown:text-base
                         peer-focus:top-2 peer-focus:text-sm"
                     >
                       {label}
@@ -244,6 +327,7 @@ const page = () => {
                       className="peer w-full p-3 pt-5 rounded border border-gray-700 focus:outline-none focus:border-blue-400 placeholder-transparent"
                       placeholder=" "
                       style={{
+                        backgroundColor: "var(--bg-main6)",
                         color: "var(--text-color)",
                       }}
                     />
