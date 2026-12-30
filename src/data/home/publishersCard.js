@@ -9,11 +9,11 @@ const publisherCards = [
   },
   {
     title: "Referral Program",
-    text: "Refer your friends and Earn easy fix money, Talk to your account manager to know more. I've tried multiple ad networks, but earnings from them gradually decreased over time.",
+    text: "Refer your friends and Earn easy fixed money. Talk to your account manager to know more. I've tried multiple ad networks, but earnings from them gradually decreased over time.",
   },
   {
     title: "On Time Payments",
-    text: "No more payment followups and get on time payments on Net 15 basis, Talk to your account manager for an even better payments dates.",
+    text: "No more payment follow-ups and get on-time payments on Net 15 basis. Talk to your account manager for even better payment dates.",
   },
   {
     title: "Easy integrations",
@@ -21,7 +21,7 @@ const publisherCards = [
   },
   {
     title: "Excellent service",
-    text: "Talk to your account manager for any issues that you are facing, Be it earnings, integrations, payment date or ad formats. We both mutually can resolve any issue at all.",
+    text: "Talk to your account manager for any issues that you are facing, be it earnings, integrations, payment date or ad formats. Together, we can resolve any issue at all.",
   },
 ];
 

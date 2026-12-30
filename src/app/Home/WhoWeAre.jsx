@@ -54,7 +54,7 @@ const WhoWeAre = () => {
                   <ScrollAnimateText>
                     <div className="lg:text-3xl font-bold mb-5 text-blue-800">Vision</div> 
                     <div className="lg:text-2xl ">
-                      Inkrevenue leads digital advertising by maximizing
+                      InkRevenue leads digital advertising by maximizing
                       ad-revenue with advanced technology and exceptional
                       support.
                     </div>

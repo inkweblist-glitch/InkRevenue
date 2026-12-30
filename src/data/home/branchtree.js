@@ -1,7 +1,7 @@
 const advertiserCards = [
   {
     title: "Access to 8000+ Direct Publishers",
-    text: "1 Bn+ Daily Impressions in these verticals News, Entertainment, Bollywood, Results, Jobs, Movies, Gaana, Sports, Health.",
+    text: "1 Bn+ Daily Impressions in these verticals: News, Entertainment, Bollywood, Results, Jobs, Movies, Gaana, Sports, Health.",
   },
   {
     title: "Pay For Performance",
@@ -9,7 +9,7 @@ const advertiserCards = [
   },
   {
     title: "Retargeting",
-    text: "Convert your website visitors to your customers with new and most effective format of online advertising popunder Retargeting.",
+    text: "Convert your website visitors to your customers with the newest and most effective format of online advertising popunder Retargeting.",
   },
   {
     title: "Integration with Mobile Systems",
@@ -21,7 +21,7 @@ const advertiserCards = [
   },
   {
     title: "REAL TIME BIDDING",
-    text: "Get access to InkRevenue high quality traffic under the best conditions in millisecond.",
+    text: "Get access to InkRevenue’s high-quality traffic under the best conditions in milliseconds.",
   },
 ];
 

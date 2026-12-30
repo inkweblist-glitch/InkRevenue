@@ -31,7 +31,7 @@ export default function AdvertiserBranchTree() {
           >
             <h2 className="text-4xl font-bold text-blue-600">Advertisers</h2>
             <p className="text-md text-xl  mt-2">
-              Get connected to your Audience through our Smart Advertising
+              Get connected to your audience through our Smart Advertising
               Solution.
             </p>
           </motion.div>
@@ -123,7 +123,7 @@ export default function AdvertiserBranchTree() {
         <div className="bg-[#171717] shadow-xl p-6 rounded-xl text-center border-2 border-blue-400 w-[90%]">
           <h2 className="text-3xl font-bold text-blue-600">Advertisers</h2>
           <p className="text-md text-white mt-2">
-            Get connected to your Audience through our Smart Advertising
+            Get connected to your audience through our Smart Advertising
             Solution
           </p>
         </div>

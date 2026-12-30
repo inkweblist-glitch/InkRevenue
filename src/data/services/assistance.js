@@ -9,7 +9,7 @@ const services = [
       "Our approach involves deep market research, social media engagement, influencer tie-ups, content creation, podcast promotions, and storytelling videos to amplify your visibility.",
       "A solid brand foundation leads to increased credibility. By integrating strategy, data, and creativity, we ensure long-term success and brand loyalty.",
       "Partnering with InkRevenue ensures your brand not only stands out but becomes a household name, remembered and revered across markets.",
-      "We cater all your: Impressions requirement (PG and Direct), Preroll impressions and videoview, Clicks/Clickout requirement, Double click, OTT streamers requirement, Visit requirement, User and PV requirement, Listens requirement, Similar web, Comscore.",
+      "We cater to all your requirements: Impressions requirement (PG and Direct), Pre-roll impressions and video views, Clicks/Clickout requirement, DoubleClick, OTT streamers requirement, Visit requirement, User and PV requirement, Listens requirement, Similarweb, Comscore.",
     ],
   },
   {
@@ -21,7 +21,7 @@ const services = [
       "From real-time bidding to geo-targeting, we ensure every ad placement counts. Our optimization tools improve campaign efficiency while reducing costs.",
       "We provide detailed analytics and reporting so that clients stay informed on conversions, engagement rates, and overall ROI. We help brands scale with intelligent automation.",
       "Whether it's awareness, conversions, or re-engagement, our precision targeting delivers. We use lookalike modeling, contextual targeting, and cross-device retargeting.",
-      "Inkrevenue helps you reach the niche population with respect to reach and variety of ads with utmost relevant DMP, helping the brands to meet their goals.",
+      "InkRevenue helps you reach the niche population with respect to reach and variety of ads with utmost relevant DMP, helping the brands to meet their goals.",
     ],
   },
   {
@@ -29,10 +29,10 @@ const services = [
     image: "/img/socialMediaAdvertising.jpg",
     content: [
       "In a world where billions are connected online, Social Media Marketing is no longer optional—it's essential.",
-      "InkRevenue creates data-backed social media campaigns that spark conversations, drive engagement, and boost conversion.",
-      "From Instagram reels to X (formerly Twitter) threads and YouTube shorts, we know how to keep your brand culturally relevant.",
-      "We craft magnetic visuals, viral-worthy content, interactive polls, trending sound use, giveaways, and influencer tie-ins.",
-      "Facebook: Likes, Comments, Views, Group Members, Reviews, Reactions, Shares, Event Join, Live Viewers.",
+      "InkRevenue creates data-backed social media campaigns that spark conversations, drive engagement, and boost conversions.",
+      "From Instagram reels to X (formerly Twitter) threads and YouTube Shorts, we know how to keep your brand culturally relevant.",
+      "We craft magnetic visuals, viral-worthy content, interactive polls, use of trending sounds, giveaways, and influencer tie-ins.",
+      "Facebook: Likes, Comments, Views, Group Members, Reviews, Reactions, Shares, Event Joins, Live Viewers.",
       "Instagram: Likes, Followers, Views, Comments, Impressions.",
       "Twitter: Trending, Followers, Likes, Retweets, Comments, Views.",
       "YouTube: Views, Likes, Subscribers, Watch Hours, Live Stream Views, Comments, Shares.",
@@ -54,8 +54,8 @@ const services = [
     title: "Branding Solutions",
     image: "/img/branding-solutions-2.png",
     content: [
-      "Inkrevenue provides all kinds of branding solutions to advertisers using powerful brand resources and tools, enhancing overall brand visibility and presence.",
-      "We ensure digital promotion of your brand toward familiarizing it with the target audience giving you a rich customer and user base.",
+      "InkRevenue provides all kinds of branding solutions to advertisers using powerful brand resources and tools, enhancing overall brand visibility and presence.",
+      "We ensure digital promotion of your brand to familiarize the target audience with it, giving you a rich customer and user base.",
       "From logo systems and visual guidelines to packaging, brand voice, and digital brand presence, our team crafts every piece with precision.",
       "We create branding that is not only seen but remembered—with emotional storytelling, unique visuals, and memorable experiences across platforms.",
     ],

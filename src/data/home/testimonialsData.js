@@ -3,7 +3,7 @@
 export const testimonials = [
   {
     logo: "/img/Picture2.png",
-    desc: "InkRevenue helped us increase our website's revenue by 30% within the first month. The targeting options provided by this InkRevenue allowed us to reach our exact audience, resulting in a significant boost in conversions. Highly recommended!",
+    desc: "InkRevenue helped us increase our website's revenue by 30% within the first month. The targeting options provided by InkRevenue allowed us to reach our exact audience, resulting in a significant boost in conversions. Highly recommended!",
   },
   {
     logo: "/img/Picture10.png",
@@ -15,7 +15,7 @@ export const testimonials = [
   },
   {
     logo: "/img/Picture3.png",
-    desc: "We've been able to fulfil client’s requirement more effectively since integrating with InkRevenue. The transparency and reliability of InkRevenue have made it our preferred choice for all Branding and Social Media Campaigns.",
+    desc: "We've been able to fulfil clients’ requirements more effectively since integrating with InkRevenue. The transparency and reliability of InkRevenue have made it our preferred choice for all Branding and Social Media Campaigns.",
   },
   {
     logo: "/img/Picture4.png",

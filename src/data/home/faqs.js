@@ -5,7 +5,7 @@ const faqs = [
       "An ad network is a platform that connects advertisers with publishers, enabling them to display ads on their websites or apps to reach their target audience.",
   },
   {
-    question: "What types of ads traffic are available at Ink?",
+    question: "What types of ad traffic are available at Ink?",
     answer:
       "We offer various ad formats, including display ads, video ads, native ads, and more, to cater to different advertising needs.",
   },

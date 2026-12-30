@@ -33,7 +33,7 @@ export const serviceRows = [
     number: "04",
     title: "Programmatic Marketing",
     description:
-      "Inkrevenue helps you reach the niche population with respect to reach and variety of ads with utmost relevant DMP, helping the brands to meet their goals",
+      "InkRevenue helps you reach niche audiences with a variety of highly relevant ads using a DMP, helping the brands to meet their goals",
     targetId: "service-1",
   },
 ];

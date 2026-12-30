@@ -108,13 +108,13 @@ const Footer = () => {
                 href="/TermsAndConditions"
                 className="text-xl  whitespace-nowrap font-bold"
               >
-                <AnimatedLetters text="Terms & Condition" />
+                <AnimatedLetters text="Terms & Conditions" />
               </Link>
               <Link
                 href="/PrivacyPolicy"
                 className="text-xl  whitespace-nowrap font-bold"
               >
-                <AnimatedLetters text="PrivacyPolicy" />
+                <AnimatedLetters text="Privacy  Policy" />
               </Link>
               {/* <a
                 href="/privacy"
@@ -126,7 +126,7 @@ const Footer = () => {
 
             {/* ROW 2: Copyright */}
             <div className="text-lg text-white order-2">
-              © 2026 InkRevenue Rights Reserved. Designed by InkRevenue.
+              © 2026 InkRevenue. All Rights Reserved. Designed by InkRevenue.
             </div>
           </div>
         </footer>
