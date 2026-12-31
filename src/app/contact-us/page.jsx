@@ -23,6 +23,7 @@ const page = () => {
   });
 
   const [showPopup, setShowPopup] = useState(false);
+  const [countryCodeFocused, setCountryCodeFocused] = useState(false);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -31,26 +32,21 @@ const page = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    const scriptURL =
-      "https://script.google.com/macros/s/AKfycbyI_ZmPSYRObI9lY_MymXJIKija-_wZKA4isNosYpBlyY8AjDAUC5r1WjagnnCeg1Lw/exec";
-
     try {
       const form = new FormData();
-      const { countryCode, contact, ...submissionData } = formData;
-      Object.entries({
-        ...submissionData,
-        contact: `${countryCode}${contact}`,
-      }).forEach(([key, value]) => {
+      Object.entries(formData).forEach(([key, value]) => {
         form.append(key, value);
       });
 
-      const res = await fetch(scriptURL, {
+      const res = await fetch("/api/contact", {
         method: "POST",
-        body: form, // <-- no headers needed
+        body: form,
       });
 
-      const text = await res.text();
-      console.log("Response:", text);
+      const result = await res.json();
+      if (!res.ok) {
+        throw new Error(result.error || "Contact submission failed.");
+      }
 
       setFormData({
         name: "",
@@ -64,7 +60,7 @@ const page = () => {
       setShowPopup(true);
     } catch (error) {
       console.error("Submission error:", error);
-      alert("Submission failed. Check console for details.");
+      alert(error.message || "Submission failed. Please try again.");
     }
   };
 
@@ -267,53 +263,74 @@ const page = () => {
                   </>
                 ) : name === "contact" ? (
                   <>
-                    <input
-                      type="tel"
-                      id="countryCode"
-                      name="countryCode"
-                      required
-                      inputMode="tel"
-                      autoComplete="tel-country-code"
-                      maxLength={4}
-                      pattern="[+][1-9][0-9]{0,2}"
-                      title="Enter + followed by your country calling code, such as +1, +44, or +91."
-                      value={formData.countryCode}
-                      onChange={handleChange}
-                      placeholder="+Code"
-                      aria-label="Country calling code"
-                      className="w-28 p-3 rounded border border-gray-700 focus:outline-none focus:border-blue-400"
-                      style={{
-                        backgroundColor: "var(--bg-main6)",
-                        color: "var(--text-color)",
-                      }}
-                    />
-                    <input
-                      type="tel"
-                      id={name}
-                      name={name}
-                      required
-                      inputMode="numeric"
-                      autoComplete="tel-national"
-                      maxLength={12}
-                      pattern="[0-9]{4,12}"
-                      title="Enter your phone number using 4 to 12 digits, without the country code."
-                      value={formData[name]}
-                      onChange={handleChange}
-                      className="peer min-w-0 flex-1 p-3 pt-5 rounded border border-gray-700 focus:outline-none focus:border-blue-400 placeholder-transparent"
-                      placeholder=" "
-                      style={{
-                        backgroundColor: "var(--bg-main6)",
-                        color: "var(--text-color)",
-                      }}
-                    />
-                    <label
-                      htmlFor={name}
-                      className="absolute left-32 text-sm text-gray-400 transition-all duration-200
-                        peer-placeholder-shown:top-4 peer-placeholder-shown:text-base
-                        peer-focus:top-2 peer-focus:text-sm"
-                    >
-                      {label}
-                    </label>
+                    <div className="relative w-28 shrink-0">
+                      <input
+                        type="tel"
+                        id="countryCode"
+                        name="countryCode"
+                        required
+                        inputMode="tel"
+                        autoComplete="tel-country-code"
+                        maxLength={4}
+                        pattern="[+][1-9][0-9]{0,2}"
+                        title="Enter + followed by your country calling code, such as +1, +44, or +91."
+                        value={formData.countryCode}
+                        onChange={handleChange}
+                        onFocus={() => setCountryCodeFocused(true)}
+                        onBlur={() => setCountryCodeFocused(false)}
+                        placeholder=" "
+                        className="w-full p-3 pt-5 rounded border border-gray-700 focus:outline-none focus:border-blue-400 placeholder-transparent"
+                        style={{
+                          backgroundColor: "var(--bg-main6)",
+                          color: "var(--text-color)",
+                        }}
+                      />
+                      <label
+                        htmlFor="countryCode"
+                        className="absolute left-3 text-gray-400 transition-all duration-200"
+                        style={{
+                          top:
+                            countryCodeFocused || formData.countryCode
+                              ? "0.5rem"
+                              : "1rem",
+                          fontSize:
+                            countryCodeFocused || formData.countryCode
+                              ? "0.875rem"
+                              : "1rem",
+                        }}
+                      >
+                        +Code
+                      </label>
+                    </div>
+                    <div className="relative min-w-0 flex-1">
+                      <input
+                        type="tel"
+                        id={name}
+                        name={name}
+                        required
+                        inputMode="numeric"
+                        autoComplete="tel-national"
+                        maxLength={12}
+                        pattern="[0-9]{4,12}"
+                        title="Enter your phone number using 4 to 12 digits, without the country code."
+                        value={formData[name]}
+                        onChange={handleChange}
+                        className="peer w-full p-3 pt-5 rounded border border-gray-700 focus:outline-none focus:border-blue-400 placeholder-transparent"
+                        placeholder=" "
+                        style={{
+                          backgroundColor: "var(--bg-main6)",
+                          color: "var(--text-color)",
+                        }}
+                      />
+                      <label
+                        htmlFor={name}
+                        className="absolute left-3 top-2 text-sm text-gray-400 transition-all duration-200
+                          peer-placeholder-shown:top-4 peer-placeholder-shown:text-base
+                          peer-focus:top-2 peer-focus:text-sm"
+                      >
+                        {label}
+                      </label>
+                    </div>
                   </>
                 ) : (
                   <>
